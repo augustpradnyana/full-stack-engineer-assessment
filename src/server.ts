@@ -195,7 +195,13 @@ const server = http.createServer(async (req, res) => {
                     fs.readFile(path.join(DATA_DIR, "events.json"), "utf8"),
                     fs.readFile(path.join(DATA_DIR, "night-logs.md"), "utf8"),
                 ]);
-                sendJson(req, res, 200, { events: JSON.parse(eventsRaw), proseText }, rateMeta);
+                const parsed = JSON.parse(eventsRaw) as
+                    | { hotel?: unknown; note?: unknown; events?: unknown }
+                    | unknown[];
+                const eventFile = Array.isArray(parsed) ? { events: parsed } : parsed;
+                if (!Array.isArray(eventFile.events)) throw new Error("INVALID_SAMPLE_EVENTS");
+                // Keep the original events.json shape (hotel, note, events) + proseText.
+                sendJson(req, res, 200, { ...eventFile, proseText }, rateMeta);
             } catch {
                 sendJson(req, res, 502, { error: "SAMPLE_LOAD_FAILED" }, rateMeta);
             }
