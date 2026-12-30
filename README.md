@@ -4,7 +4,7 @@ A hotel night-shift handover service that reconciles structured `events` (`event
 
 ## Live URL
 
-- **Browser / Vercel Deployment:** `https://<FILL-AFTER-VERCEL-DEPLOY>.vercel.app`
+- **Browser / Vercel Deployment:** `https://tailscale.app`
 - **Local Dev (Verified):** `http://localhost:8880`
 
 ## Architecture & Specs
@@ -78,9 +78,21 @@ curl -i -sS -X POST "$BASE_URL/handover" \
   -d '{"hotel":{"id":"lumen-sg","name":"Lumen Boutique Hotel","timezone":"+08:00"},"morningDate":"2026-05-30","events":[],"proseText":"   "}'
 
 # 5. Core payload (wrapper events.json + night-logs.md)
+node -e 'const fs=require("node:fs");const raw=JSON.parse(fs.readFileSync("data/events.json","utf8"));const prose=fs.existsSync("data/night-logs.md")?fs.readFileSync("data/night-logs.md","utf8"):"";fs.writeFileSync("/tmp/nh_core.payload.json",JSON.stringify({hotel:raw.hotel,morningDate:"2026-05-30",events:raw,proseText:prose}));' && curl -sS -D /tmp/nh_core.hdr -X POST "http://localhost:8880/handover" -H "Content-Type: application/json" -H "X-Request-Id: curl-core-001" --data-binary @/tmp/nh_core.payload.json > /tmp/nh_core.out.json && head -n 1 /tmp/nh_core.hdr && node -e 'const d=JSON.parse(require("node:fs").readFileSync("/tmp/nh_core.out.json","utf8"));console.log({error:d.error,llmCalled:d.llmCalled,items:(d.items||[]).length,warnings:d.warnings,evt0026:Boolean(d.sources&&d.sources.evt_0026),room312:(d.items||[]).filter(i=>(i.refs||[]).some(r=>r==="evt_0010"||r==="evt_0012")).map(i=>({id:i.id,priority:i.priority,state:i.state,contradiction:i.contradiction,refs:i.refs}))});'
+# or
 bash scripts/test-core.sh
 
 ````
+
+## Deploy Docker
+```bash
+docker compose up -d --build
+# check log
+docker compose ps
+docker compose logs --tail=100
+# check log with x-request-id
+docker compose logs --tail=100 | grep -i "curl-smoke-001\|429\|502\|error"
+```
 
 ## Logging & Correlation (`X-Request-Id`)
 
