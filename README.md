@@ -4,7 +4,7 @@ A hotel night-shift handover service that reconciles structured `events` (`event
 
 ## Live URL
 
-- **Browser / Vercel Deployment:** `https://tailscale.app`
+- **Browser / Vercel Deployment:** `https://backend.taild53927.ts.net`
 - **Local Dev (Verified):** `http://localhost:8880`
 
 ## Architecture & Specs

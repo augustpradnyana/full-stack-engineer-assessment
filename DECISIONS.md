@@ -7,9 +7,18 @@ A night-shift handover service (`POST /handover` + `GET /api/sample` + Asana-sty
 The core boundary keeps Gemini strictly as a prose reader/matcher for non-empty `proseText` blocks (extracting verbatim `quote`, `translation`, `matchedEventIds`, and `relation`), while deterministic TypeScript code enforces the `07:00` timezone cutoff, schema validation, contradiction detection, grounding checks, and response states.
 
 ## Session & Effort Log
-- **Work Window:** 04:00 – 05:45 WITA (active build, debugging, UI polish, and verification prep)
+- **Work Window:** 12:05 – 14:01 WITA (active build, debugging, UI polish, verification prep, and deploy docker -> tailscale funnle)
 - **Scope Covered:** `src/server.ts` security headers/rate limiting/request-id logging, `src/validation.ts` wrapper handling, `src/ui/view.ts` board + Markdown export, TypeScript `NodeNext`/`node:*` imports, test alignment, and Gemini model migration notes.
 - **Current Runtime State:** Verified locally on `http://localhost:8880` (Docker `127.0.0.1:3000` and Tailscale Funnel remain planned next steps).
+
+## AI Agent Tool
+
+| Tool / Model | Primary Function |
+| :--- | :--- |
+| **OpenCode Desktop** *(with DeepSeek V4 Flash)* | Used for bug fixing, adding features |
+| **Antigravity** | Fixing errors and warnings in the VSCodium text editor. |
+| **Google Gemini** | Understanding requirements in `BRIEF.md`, creating initial designs, and assisting with LLM model selection. |
+
 
 ## Limits & Constraints
 

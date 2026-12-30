@@ -1,6 +1,4 @@
-BASE_URL="${BASE_URL:-http://127.0.0.1:8880}"
-# Tailscale Funnel:
-# BASE_URL="https://<host>.<tailnet>.ts.net"
+BASE_URL="${BASE_URL:-https://backend.taild53927.ts.net}"
 
 echo "=== 1. GET / & GET /api/sample (headers + security) ==="
 curl -sS -o /dev/null -w "GET / -> %{http_code}\n" "$BASE_URL/"

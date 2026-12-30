@@ -1,9 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-BASE_URL="${BASE_URL:-http://localhost:8880}"
-# Tailscale Funnel:
-# BASE_URL="https://<host>.<tailnet>.ts.net"
+BASE_URL="${BASE_URL:-https://backend.taild53927.ts.net}"
 PAYLOAD="/tmp/nh_core.payload.json"
 HDR="/tmp/nh_core.hdr"
 OUT="/tmp/nh_core.out.json"
