@@ -7,7 +7,7 @@ import {
     ProseBlockAnalysis,
 } from "./types.js";
 import { filterEventsByCutoff, splitProseBlocks } from "./cutoff.js";
-import { analyzeProseWithGemini } from "./gemini-adapter.js";
+import { analyzeProseWithGemini, detectInjection } from "./gemini-adapter.js";
 
 function extractRoom(text: string): string | null {
     const m = text.match(/\b(?:room|kamar)?\s*(\d{3})\b/i);
@@ -124,6 +124,9 @@ export async function buildHandover(req: HandoverRequest): Promise<HandoverRespo
 
         const status = (ev.status ?? "").toLowerCase();
         const contradiction = status === "disputed";
+        if (detectInjection(ev.description)) {
+            warnings.push(`Untrusted instruction-like text detected in ${ev.id}; ignored as command.`);
+        }
         const state: HandoverState =
             status === "resolved" && !contradiction ? "resolved_earlier" : "still_open";
         const priority: Priority =
