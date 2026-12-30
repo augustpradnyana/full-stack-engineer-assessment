@@ -13,7 +13,7 @@ A hotel night-shift handover service that reconciles structured `events` (`event
 - **Bounded LLM Role:** Gemini (configured via `GEMINI_MODEL`, migrated to Gemini 3.5 Flash-Lite after earlier model deprecation) only extracts `quote`, `translation`, `matchedEventIds`, and `relation` for non-empty prose blocks, guarded by a 30-minute in-memory cache and concurrency cap.
 - **Deterministic Rules:** `07:00:00` cutoff in `hotel.timezone` for `morningDate`, Zod schema validation (`z.preprocess` accepting both bare arrays and `{ events }` wrappers), contradiction preservation (e.g., room `312` stays open/`act`), and command neutralization for prompt-injection notes (`evt_0026`).
 - **Security & Limits:** Security headers (`nosniff`, `DENY`, `no-referrer`, CSP, `Permissions-Policy`, conditional HSTS), `MAX_BODY_BYTES` enforcement, per-IP rate limiting (`429` + `Retry-After`), and `AsyncLocalStorage`-propagated `X-Request-Id`.
-- **Planned Infrastructure:** Single-host Docker (`127.0.0.1:3000`) with Tailscale Funnel is documented in `DECISIONS.md` as the next deployment step beyond local `localhost:8880` verification.
+- **Planned Infrastructure:** Single-host Docker (`127.0.0.1:8880`) with Tailscale Funnel is documented in `DECISIONS.md` as the next deployment step beyond local `localhost:8880` verification.
 
 ## Running Locally & Tests
 

@@ -9,7 +9,7 @@ The core boundary keeps Gemini strictly as a prose reader/matcher for non-empty 
 ## Session & Effort Log
 - **Work Window:** 12:05 – 14:01 WITA (active build, debugging, UI polish, verification prep, and deploy docker -> tailscale funnle)
 - **Scope Covered:** `src/server.ts` security headers/rate limiting/request-id logging, `src/validation.ts` wrapper handling, `src/ui/view.ts` board + Markdown export, TypeScript `NodeNext`/`node:*` imports, test alignment, and Gemini model migration notes.
-- **Current Runtime State:** Verified locally on `http://localhost:8880` (Docker `127.0.0.1:3000` and Tailscale Funnel remain planned next steps).
+- **Current Runtime State:** Verified locally on `http://localhost:8880` (Docker `127.0.0.1:8880` and Tailscale Funnel remain planned next steps).
 
 ## AI Agent Tool
 
