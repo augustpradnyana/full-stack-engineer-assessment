@@ -38,8 +38,14 @@ const server = http.createServer(async (req, res) => {
                 fs.readFile(path.join(DATA_DIR, "events.json"), "utf8"),
                 fs.readFile(path.join(DATA_DIR, "night-logs.md"), "utf8"),
             ]);
+            const parsed = JSON.parse(eventsRaw) as
+                | { hotel?: unknown; note?: unknown; events?: unknown }
+                | unknown[];
+            const eventFile = Array.isArray(parsed) ? { events: parsed } : parsed;
+            if (!Array.isArray(eventFile.events)) throw new Error("INVALID_SAMPLE_EVENTS");
             res.writeHead(200, { "Content-Type": "application/json; charset=utf-8" });
-            res.end(JSON.stringify({ events: JSON.parse(eventsRaw), proseText }));
+            // Kembalikan struktur file events.json apa adanya (hotel, note, events) + proseText.
+            res.end(JSON.stringify({ ...eventFile, proseText }));
         } catch {
             res.writeHead(502, { "Content-Type": "application/json; charset=utf-8" });
             res.end(JSON.stringify({ error: "SAMPLE_LOAD_FAILED" }));
